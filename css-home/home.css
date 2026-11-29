@@ -1,0 +1,188 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html,
+body {
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+}
+
+/* HOME GAME */
+#home-game {
+    position: fixed;
+    width: 100vw;
+    height: 100vh;
+    top: 0;
+    left: 0;
+    overflow: hidden;
+}
+
+/* BACKGROUND */
+#bg-home {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 1;
+}
+
+/* LOGO */
+#logo-home {
+    position: absolute;
+    top: 0%;
+    left: 0%;
+    width: 40%;
+    z-index: 2;
+}
+
+#logo-home img {
+    width: 100%;
+    height: auto;
+}
+
+/* MENU CONTAINER */
+#ui-home {
+    position: absolute;
+    top: 55%;
+    left: 50%;
+    transform: translateX(-50%);
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1px;
+
+    z-index: 3;
+}
+
+/* BUTTON */
+#ui-home button {
+    background: none;
+    border: none;
+    padding: 0;
+    cursor: pointer;
+}
+
+/* BUTTON IMAGE */
+#ui-home button img {
+    display: block;
+    height: auto;
+    transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+#start-ui{
+    width: 550px;
+}
+#option-ui{
+    width: 400px;
+}
+#exit-ui{
+    width: 300px;
+}
+
+/* HOVER */
+#ui-home button:hover img {
+    transform: scale(1.08);
+    filter: brightness(1.2);
+}
+
+/* CLICK */
+#ui-home button:active img {
+    transform: scale(0.95);
+}
+
+/* BUTTON SIZE */
+#btn-start {
+    width: 600px;
+    max-width: 38vw;
+}
+
+#btn-option {
+    width: 480px;
+    max-width: 30vw;
+}
+
+#btn-exit {
+    width: 360px;
+    max-width: 23vw;
+}
+
+/* BOOT SCREEN */
+#boot-screen {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+
+    background: #000;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+
+    z-index: 9999;
+}
+
+/* BOOT TEXT */
+#boot-text {
+    color: white;
+    opacity: 0;
+    animation: boot-light 3s forwards;
+}
+
+/* TEXT ANIMATION */
+@keyframes boot-light {
+    from {
+        opacity: 0;
+        text-shadow: 0 0 0 white;
+    }
+
+    to {
+        opacity: 1;
+        text-shadow: 0 0 15px white;
+    }
+}
+
+/* START BUTTON */
+#boot-start {
+    color: white;
+    background: transparent;
+    border: 1px solid white;
+    padding: 12px 40px;
+    cursor: pointer;
+
+    opacity: 0;
+    animation: show-start 1s forwards;
+    animation-delay: 3s;
+}
+
+@keyframes show-start {
+    to {
+        opacity: 1;
+    }
+}
+
+/* FADE OUT */
+.fade-out {
+    opacity: 0 !important;
+    transition: opacity 0.5s ease;
+}
+
+
+/* BOOT SCREEN FADE OUT */
+#boot-screen {
+    transition: opacity 1s ease;
+}
+
+#boot-screen.boot-hidden {
+    opacity: 0;
+    pointer-events: none;
+}

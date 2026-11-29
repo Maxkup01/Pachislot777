@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOME PACHINKO 777</title>
+    <link rel="stylesheet" href="css-home/home.css">
+</head>
+<body>
+    <main id="home-game">
+        <audio id="home-bgm" src="assets/sounds/music-back.mp3" loop></audio>
+
+        <!-- BOOT SCREEN -->
+        <div id="boot-screen">
+        
+            <h1 id="boot-text">PACHINKO SYSTEM</h1>
+        
+            <button id="boot-start">
+                START
+            </button>
+        
+        </div>
+        <!-- BOOT SCREEN -->
+
+        <!-- พื้นหลังeva -->
+        <img id="bg-home" src="assets/img/homegame/evaback.png">
+        <!-- พื้นหลังeva -->
+
+        <!-- Logo-game -->
+        <div id="logo-home">
+            <img src="assets/img/homegame/logo.png">
+        </div>
+        <!-- Logo-game -->
+        
+        <!-- Ui-Home -->
+        <div id="ui-home">
+            <button onclick="window.location.href='main.html'">
+                <img id="start-ui" src="assets/img/homegame/uihomegame/1.png">
+            </button>
+            <button>
+                <img id="option-ui" src="assets/img/homegame/uihomegame/2.png">
+            </button>
+            <button>
+                <img id="exit-ui" src="assets/img/homegame/uihomegame/3.png">
+            </button>
+        </div>
+        <!-- Ui-Home -->
+
+    </main>
+    <script src="js-home/boot-screen.js"></script>
+    <script src="js-home/ui-hover-sounds.js"></script>
+    <script src="js-home/sounds.js"></script>
+
+</body>
+</html>

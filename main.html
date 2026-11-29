@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="th">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>PACHINKO 777</title>
+
+    <link rel="stylesheet" href="css/main.css">
+</head>
+
+<body>
+
+    <!-- พื้นที่เกมหลัก -->
+    <main id="game-screen">
+        <audio id="home-bgm" src="assets/sounds/Honkai.mp3" loop></audio>
+        <!-- ตัวตู้ Pachinko -->
+        <img src="assets/img/Pachinko-png/machine.png" id="machine" class="game-layer" alt="Pachinko Machine">
+        <img src="assets/img/Pachinko-png/result.png" class="game-layer" id="result-title" alt="RESULT">
+        <img src="assets/img/Pachinko-png/symbols.png" class="game-layer" id="result-symbols" alt="Reward Symbols">
+        <img src="assets/img/Pachinko-png/credit.png" id="credit-panel" class="game-layer" alt="Credit and Bet">
+        <button id="spin-button" type="button">
+            <img src="assets/img/Pachinko-png/spin.png" alt="SPIN">
+        </button>
+        <!-- SLOT MACHINE -->
+        <div id="slot-container">
+        
+            <div class="slot-window">
+                <img id="slot-1" src="assets/img/Coin/1.png" alt="Slot 1">
+            </div>
+        
+            <div class="slot-window">
+                <img id="slot-2" src="assets/img/Coin/1.png" alt="Slot 2">
+            </div>
+        
+            <div class="slot-window">
+                <img id="slot-3" src="assets/img/Coin/1.png" alt="Slot 3">
+            </div>
+        
+        </div>
+        <!-- **ทำความเข้าใจโครงสร้าง**
+        - `slot-container` คือกล่องหลักที่บรรจุวงล้อทั้ง 3 ช่อง
+        - `slot-window` คือกรอบของแต่ละช่อง
+        - `slot-1`, `slot-2`, `slot-3` คือ ID ที่ JavaScript จะใช้เปลี่ยนภาพ -->
+
+        <div id="credit-display">
+            <span id="credit-value">1000</span>
+        </div>
+        <div id="bet-display">
+            <span id="bet-value">100</span>
+        
+            <div id="bet-controls">
+                <button id="bet-minus" type="button">−</button>
+                <button id="bet-plus" type="button">+</button>
+            </div>
+        </div>
+        <!-- EVA MASCOT -->
+        <img src="assets/img/EVA/1.png" id="mascot" alt="EVA Mascot">
+    </main>
+
+    <!-- JavaScript -->
+    <!-- GAME SYSTEMS -->
+    <script src="js/config.js"></script>
+    <script src="js/money.js"></script>
+    <script src="js/bet.js"></script>
+    <script src="js/random.js"></script>
+    <script src="js/slot.js"></script>
+    <script src="js/rewards.js"></script>
+    <script src="js/result.js"></script>
+    
+    
+    <!-- MAIN GAME CONTROLLER -->
+    <script src="js/game.js"></script>
+    <script src="js/mascot.js"></script>
+    <script src="js/simulator.js"></script>
+    <script src="js/sounds.js"></script>
+    
+</body>
+
+</html>

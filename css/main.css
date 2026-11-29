@@ -1,0 +1,398 @@
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* PAGE */
+body {
+    background-color: #000;
+    overflow: hidden;
+    font-family: Arial, sans-serif;
+}
+
+/* GAME SCREEN */
+#game-screen {
+    position: relative;
+
+    width: min(100vw, 177.7778vh);
+    aspect-ratio: 16 / 9;
+
+    margin: auto;
+
+    background-color: #000;
+    overflow: hidden;
+}
+
+/* MACHINE */
+#machine {
+    position: absolute;
+
+    top: 0%;
+    left: -4%;
+
+    width: 110%;
+    height: 100%;
+
+    object-fit: fill;
+
+    z-index: 1;
+}
+
+/* COMMON GAME LAYER */
+.game-layer {
+    position: absolute;
+
+    top: 0;
+    left: 0;
+
+    width: 100%;
+    height: 100%;
+
+    object-fit: fill;
+
+    pointer-events: none;
+}
+
+/* MACHINE */
+#machine {
+    z-index: 1;
+}
+
+/* RESULT TITLE */
+#result-title {
+    z-index: 2;
+}
+
+/* RESULT SYMBOLS */
+#result-symbols {
+    z-index: 3;
+}
+
+/* CREDIT PANEL */
+#credit-panel {
+    z-index: 4;
+}
+
+#spin-button {
+    position: absolute;
+
+    /* ตำแหน่งปุ่ม */
+    left: 50%;
+    top: 84%;
+
+    transform: translate(-50%, -50%);
+
+    width: 300px;
+    height: auto;
+
+    padding: 0;
+    border: none;
+    background: none;
+
+    cursor: pointer;
+    z-index: 5;
+}
+
+#spin-button img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* เอฟเฟกต์ตอนเอาเมาส์ชี้ */
+#spin-button:hover {
+    transform: translate(-50%, -50%) scale(1.05);
+}
+
+/* เอฟเฟกต์ตอนกด */
+#spin-button:active {
+    transform: translate(-50%, -50%) scale(0.95);
+}
+
+/* SLOT CONTAINER */
+#slot-container {
+    position: absolute;
+
+    left: 51.5%;
+    top: 53%;
+
+    transform: translate(-50%, -50%);
+
+    display: flex;
+    gap: 34px;
+
+    z-index: 3;
+}
+
+/* SLOT WINDOW */
+.slot-window {
+    position: relative;
+
+    width: 100px;
+    height: 100px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+
+    flex-shrink: 0;
+}
+
+/* SLOT IMAGE */
+.slot-window img {
+    width: 100%;
+    height: 100%;
+
+    object-fit: contain;
+}
+
+/* SLOT SPIN ANIMATION */
+
+.slot-window img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+
+    display: block;
+
+    will-change: transform, filter;
+    backface-visibility: hidden;
+}
+
+/* กำลังหมุน */
+.slot-window.spinning img {
+    animation: slot-heavy-spin 0.12s linear infinite;
+}
+
+@keyframes slot-heavy-spin {
+
+    0% {
+        transform: translateY(-8px) scaleY(0.94);
+        filter: blur(1px);
+    }
+
+    50% {
+        transform: translateY(8px) scaleY(1.04);
+        filter: blur(1.3px);
+    }
+
+    100% {
+        transform: translateY(-8px) scaleY(0.94);
+        filter: blur(1px);
+    }
+}
+
+/* จังหวะกระแทกตอนหยุด */
+.slot-window.landing img {
+    animation: slot-heavy-stop 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes slot-heavy-stop {
+
+    0% {
+        transform: translateY(-8px) scaleY(1.06);
+    }
+
+    40% {
+        transform: translateY(4px) scaleY(0.94);
+    }
+
+    65% {
+        transform: translateY(-2px) scaleY(1.02);
+    }
+
+    100% {
+        transform: translateY(0) scaleY(1);
+    }
+}
+
+/* CREDIT DISPLAY */
+#credit-display {
+    position: absolute;
+    top: 9%;
+    left: 82.5%;
+    z-index: 10;
+
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+
+    text-shadow: 2px 2px 4px black;
+}
+
+/* BET DISPLAY */
+#bet-display {
+    position: absolute;
+    top: 22%;
+    left: 92%;
+    z-index: 10;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+
+    color: white;
+    font-size: 28px;
+    font-weight: bold;
+    font-family: Arial, Helvetica, sans-serif;
+
+    text-shadow: 2px 2px 4px black;
+}
+
+/* BET CONTROLS */
+#bet-controls {
+    display: flex;
+    gap: 12px;
+}
+
+#bet-controls button {
+    width: 38px;
+    height: 32px;
+
+    border: 2px solid #d4af37;
+    border-radius: 5px;
+
+    background: linear-gradient(#4b3a12, #171000);
+    color: #ffd700;
+
+    font-size: 24px;
+    font-weight: bold;
+
+    cursor: pointer;
+}
+
+#bet-controls button:hover {
+    background: linear-gradient(#80621c, #382900);
+}
+
+#bet-controls button:active {
+    transform: scale(0.92);
+}
+
+
+/* ==============================
+   EVA MASCOT
+============================== */
+
+#mascot {
+    /* ขนาดตัวละคร */
+    --mascot-size: 30%;
+
+    /* ตำแหน่งแนวนอน */
+    --mascot-x: 100px;
+
+    /* ตำแหน่งแนวตั้ง */
+    --mascot-y: -200px;
+
+    /* ลำดับการซ้อนภาพ */
+    --mascot-layer: 10;
+
+    position: absolute;
+
+    width: var(--mascot-size);
+    height: auto;
+
+    right: var(--mascot-x);
+    bottom: var(--mascot-y);
+
+    z-index: var(--mascot-layer);
+
+    cursor: pointer;
+    user-select: none;
+}
+
+/* ==============================
+   EVA POP ANIMATION
+============================== */
+
+#mascot.mascot-pop {
+    animation: mascotPop 0.35s ease-out;
+}
+
+@keyframes mascotPop {
+
+    0% {
+        transform: scale(1);
+    }
+
+    35% {
+        transform: scale(1.12);
+    }
+
+    60% {
+        transform: scale(0.94);
+    }
+
+    80% {
+        transform: scale(1.04);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+
+}
+
+/* ==============================
+   EVA RESULT ANIMATIONS
+============================== */
+
+/* Motion Blur ตอนเปลี่ยนภาพ */
+#mascot.mascot-motion {
+    animation: mascotMotion 0.45s ease-in-out;
+}
+
+@keyframes mascotMotion {
+    0% {
+        transform: translateX(35px) scale(0.85);
+        filter: blur(5px);
+        opacity: 0.4;
+    }
+
+    45% {
+        transform: translateX(-8px) scale(1.06);
+        filter: blur(2px);
+        opacity: 1;
+    }
+
+    75% {
+        transform: translateX(3px) scale(0.98);
+        filter: blur(0);
+        opacity: 1;
+    }
+
+    100% {
+        transform: translateX(0) scale(1);
+        filter: blur(0);
+        opacity: 1;
+    }
+}
+
+/* Animation ตอนแพ้แบบพิเศษ */
+#mascot.mascot-lose {
+    animation: mascotLose 0.7s ease;
+}
+
+@keyframes mascotLose {
+
+    0%,
+    100% {
+        transform: translateX(0) rotate(0);
+    }
+
+    20%,
+    60% {
+        transform: translateX(-8px) rotate(-4deg);
+    }
+
+    40%,
+    80% {
+        transform: translateX(8px) rotate(4deg);
+    }
+}
